@@ -1,0 +1,46 @@
+Textures2K Patcher 1.0.1 - third-party notices
+==============================================
+
+Created by Trompt. This tool is distributed under the GNU Affero General
+Public License, version 3 or later (LICENSE.txt). It bundles the components
+below. No game files, textures or Nintendo code are included.
+
+0. Original texture pack
+   HDPacks 4K, by the HDPacks author. This tool was made to let owners of that
+   pack build a 2K version for 6-8 GB cards. The pack is not included, not
+   modified in place and not redistributed here; all credit for the textures
+   belongs to the HDPacks author.
+
+1. texconv.exe  (bin\texconv.exe)
+   Microsoft DirectXTex texture processing library, version 2026.5.8.1.
+   Copyright (c) Microsoft Corporation.
+   License: MIT.
+   Source: https://github.com/microsoft/DirectXTex
+   Used to resize a texture and re-encode it in the same BC format.
+
+2. txtg-cli.exe  (bin\txtg-cli.exe)
+   TxtgSharp, a TexToGo (.txtg) parser and CLI.
+   Copyright (c) Bladesaw Studios / ArchLeaders.
+   License: GNU AGPL v3.0.
+   Source: https://github.com/BladesawStudios/TxtgSharp
+   Used to read the original .txtg and write the resized one.
+
+   Because this binary is AGPL-3.0, this tool is released under the same
+   license. The complete corresponding source of TxtgSharp is available at
+   the address above; the source of this tool is the .py files shipped in
+   this folder.
+
+3. Python 3.14 runtime  (python\)
+   Copyright (c) Python Software Foundation.
+   License: PSF License Agreement (python\LICENSE.txt).
+   Source: https://www.python.org/
+
+4. zstd
+   Copyright (c) Meta Platforms, Inc. and affiliates.
+   License: BSD-3-Clause.
+   Used through Python's built-in compression.zstd module (no separate
+   binary is shipped).
+
+5. Texture pack compatibility
+   The tool reads the texture pack you already have. It does not include,
+   download or redistribute any asset from the game or from the pack.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Textures2K Patcher 1.0.1
+Textures2K Patcher 1.0.3
 ========================
 Created by Trompt.
 
@@ -50,13 +50,21 @@ import vram
 
 TARGET = 2048
 PRESETS = {6: 1800000, 8: 2600000}          # KiB of TextureHeap
-VERSION = "1.0.1"
+VERSION = "1.0.3"
 STATE_NAME = "_patcher_state.json"
 STATE_FORMAT = 1
 HEAPDEF_REL = os.path.join("System", "HeapSize", "Product.Nin_NX_NVN.HeapDef.byml.zs")
 TEXCONV = os.path.join(HERE, "bin", "texconv.exe")
 TXTGCLI = os.path.join(HERE, "bin", "txtg-cli.exe")
 SKIP_SUFFIX = (".rsizetable.zs",)
+# BC1/BC1sRGB textures that carry the HDPacks upscale alpha artifact
+# (transparent blocks encoded as opaque black). The game is sent to the
+# original Nintendo texture for these, instead of copying/converting the
+# defective source file.
+SKIP_DEFECTIVE_BC1 = frozenset({
+    "plant_treedragonblood_bark_c_alb.txtg",
+    "plant_treedragonblood_bark_c_nrm.txtg",
+})
 
 BANNER = r"""
  _____            _                           ____   _  __
@@ -349,7 +357,8 @@ def convert_texture(src, dst, meta, workdir):
         os.makedirs(resdir)
         r = subprocess.run(
             [TEXCONV, "-nologo", "-w", str(nw), "-h", str(nh), "-m", str(nmips),
-             "-f", _dxgi_name(t.dxgi), "-if", "CUBIC", "-o", resdir, dds],
+             "-f", _dxgi_name(t.dxgi), "-if", "CUBIC", "-sepalpha", "--keep-coverage", "0.5",
+             "-o", resdir, dds],
             capture_output=True, text=True)
         if r.returncode != 0:
             raise RuntimeError("texconv: " + (r.stdout + r.stderr).strip()[-300:])
@@ -507,6 +516,8 @@ def main():
         if low.endswith(SKIP_SUFFIX):
             plan_skip.append(rel)
         elif os.path.normcase(rel) == os.path.normcase(HEAPDEF_REL):
+            plan_skip.append(rel)
+        elif os.path.basename(rel).lower() in SKIP_DEFECTIVE_BC1:
             plan_skip.append(rel)
         elif low.endswith(".txtg"):
             try:

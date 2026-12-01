@@ -1,6 +1,6 @@
 @echo off
 rem ===========================================================================
-rem  Textures2K Patcher 1.0.1
+rem  Textures2K Patcher 1.0.3
 rem  Created by Trompt.
 rem
 rem  Original 4K texture pack: HDPacks - not included and not redistributed.
@@ -9,7 +9,7 @@ rem  txtg-cli.exe (TxtgSharp by Bladesaw Studios, AGPL-3.0) and the Python
 rem  runtime. See README.txt and THIRD_PARTY_NOTICES.txt.
 rem ===========================================================================
 setlocal
-title Textures2K Patcher 1.0.1 - by Trompt
+title Textures2K Patcher 1.0.3 - by Trompt
 cd /d "%~dp0"
 
 "%~dp0python\python.exe" "%~dp0patcher.py" %*

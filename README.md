@@ -1,19 +1,29 @@
 # Textures2K Patcher (`totk-pc-recomp`)
 
-**Textures2K Patcher** is a lightweight standalone tool that converts the *Tears of the Kingdom 4K Texture Pack* (by HDPacks) into an optimized **2K** version for **`totk-pc-recomp`**.
+A lightweight standalone tool that converts the **HDPacks 4K Texture Pack** for *Tears of the Kingdom* into an optimized **2K** version that runs smoothly on **6 GB and 8 GB GPUs** without VRAM overflows or stutters.
 
-While ~95% of the original pack's 10,400+ textures are already 2K, the remaining **~511 4K textures** and high memory heap limits cause severe VRAM overflows, stuttering, and host memory spills on **6 GB and 8 GB GPUs** (such as GTX 1660 Super, RTX 2060, RTX 3060 8GB, and RX 6600).
+> **Note:** No game files, textures, or Nintendo assets are included. You need the original 4K pack already extracted on your PC.
 
-## Key Features
-* **Targeted 4K → 2K Downscaling:** Automatically detects and downscales only the oversized 4K textures while preserving mipmaps and BC compression formats.
-* **Custom VRAM HeapDef Profiles:** Rebuilds `Product.Nin_NX_NVN.HeapDef.byml.zs` to cap texture heap allocations safely within 6 GB / 8 GB VRAM budgets.
-* **Zero Setup Required:** Bundles Portable Python, `texconv`, and `txtg-cli` — just extract and double-click `run.bat`.
-* **Resume Support:** Safely resumes interrupted conversions without reprocessing completed files.
+## Download
+Grab the latest standalone `.zip` (includes Portable Python, `texconv`, and `txtg-cli` — no setup required) from the **[Releases](../../releases)** page.
 
-## Download & Usage
-1. Download the latest standalone `.zip` package from the **[Releases](../../releases)** tab on the right.
-2. Extract the archive anywhere on your PC.
-3. Run `run.bat` and point it to your extracted HDPacks 4K mod folder (or drag-and-drop the folder onto the script).
-4. Copy the generated 2K mod folder into your `totk-pc-recomp/mods/` directory.
+## How to Use
+1. Extract the downloaded `.zip` anywhere on your PC.
+2. Double-click **`run.bat`**.
+3. Drag and drop your extracted **4K texture pack folder** (the one containing `romfs`) into the window and press **Enter** (or type `B` to browse).
+4. Choose your VRAM preset (**`6`** for 6 GB GPUs or **`8`** for 8 GB GPUs) and confirm the output folder.
+5. Wait **20–40 minutes** for conversion (single-threaded on purpose so your PC stays responsive and won't freeze).
+6. Move the generated `_2K` folder into your `<game>\mods\` directory, enable it in the game's Mods menu, and **disable the 4K pack**.
 
-> **Steam Deck / Linux Users:** Run the patcher on a Windows PC to generate the 2K mod folder, then copy the output folder directly to your Steam Deck's `mods/` directory.
+*(Interrupted? Just run `run.bat` again and point it to the same output folder — already converted files are automatically skipped.)*
+
+## What It Does
+* Downscales textures larger than 2048px down to **2K**, keeping original BC compression and mipmaps.
+* Patches `System/HeapSize/Product.Nin_NX_NVN.HeapDef.byml.zs` to cap the texture heap at **1,800,000 KiB** (6 GB preset) or **2,600,000 KiB** (8 GB preset).
+* Tested on a **GTX 1660 Super (6 GB)** for 6.5+ hours with ~4.0–4.2 GB dedicated VRAM usage and zero memory leaks.
+
+## Credits & License
+* Created by **Trompt** (`Guikpta`).
+* Original 4K textures by **HDPacks** (not included).
+* Bundles `texconv.exe` (MIT), `txtg-cli.exe` (AGPL-3.0), and Python 3.14 (PSF). See `THIRD_PARTY_NOTICES.txt`.
+* Licensed under **GNU AGPL v3.0** (see `LICENSE.txt`). Parts of the code were written with AI assistance and tested on real hardware.

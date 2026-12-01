@@ -8,6 +8,7 @@ A lightweight standalone tool that converts the **HDPacks 4K Texture Pack** for 
 Grab the latest standalone `.zip` (includes Portable Python, `texconv`, and `txtg-cli` — no setup required) from the **[Releases](../../releases)** page.
 
 GameBanana: https://gamebanana.com/tools/25209
+
 Nexusmods: https://www.nexusmods.com/legendofzeldatearsofthekingdom/mods/208
 
 ## How to Use

@@ -27,7 +27,7 @@ Nexusmods: https://www.nexusmods.com/legendofzeldatearsofthekingdom/mods/208
 * Tested on a **GTX 1660 Super (6 GB)** for 6.5+ hours with ~4.0–4.2 GB dedicated VRAM usage and zero memory leaks.
 
 ## Credits & License
-* Created by **Trompt** (`Guikpta`).
+* Created by **Trompt** (`@TromptZ`).
 * Original 4K textures by **HDPacks** (not included).
 * Bundles `texconv.exe` (MIT), `txtg-cli.exe` (AGPL-3.0), and Python 3.14 (PSF). See `THIRD_PARTY_NOTICES.txt`.
 * Licensed under **GNU AGPL v3.0** (see `LICENSE.txt`). Parts of the code were written with AI assistance and tested on real hardware.
